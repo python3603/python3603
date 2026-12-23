@@ -47,11 +47,11 @@
 
 ## 关于 / About
 
-海洋技术方向在读，关注**海洋与大气观测中的物理反演与数据工程**。当前研究涵盖星载单光子激光雷达海面波高反演、民航机场扫描式相干多普勒测风激光雷达数据处理与低空风场短临预报，以及浅海环境噪声无源地声参数反演，并对行星大气与地球系统科学保持长期兴趣。
+海洋技术方向在读，关注**海洋与大气观测中的物理反演与数据工程**。当前研究涵盖星载单光子激光雷达海浪反演与海气边界层同址验证、民航机场扫描式相干多普勒测风激光雷达数据处理与低空风场短临预报，以及浅海环境噪声无源地声参数反演，并对行星大气与地球系统科学保持长期兴趣。
 
 长期关注灾害性天气与雷达实况，与同伴共同维护华南追风团队 **Supercell Hunter**。科研之外，热衷于把观测处理流水线、气象可视化面板与日常效率工具做成可复现、可维护的开源软件，欢迎就地球科学数据工程、物理反演及开源工具开发交流与合作。
 
-Undergraduate researcher in ocean technology focusing on **physical inversion and observational data engineering** across ocean and atmosphere systems. My current work spans spaceborne single-photon lidar wave retrieval, airport scanning coherent Doppler wind lidar data processing and low-level wind nowcasting, and passive geoacoustic inversion from shallow-water ambient noise, alongside a long-standing interest in planetary atmospheres.
+Undergraduate researcher in ocean technology focusing on **physical inversion and observational data engineering** across ocean and atmosphere systems. My current work spans spaceborne single-photon lidar wave retrieval and marine atmospheric boundary-layer collocated validation, airport scanning coherent Doppler wind lidar data processing and low-level wind nowcasting, and passive geoacoustic inversion from shallow-water ambient noise, alongside a long-standing interest in planetary atmospheres.
 
 Outside formal research, I follow severe convection and operational radar with **Supercell Hunter**, a South China storm-chasing group, and enjoy turning geophysical workflows and meteorological feeds into reproducible, open-source software. Open to discussion and collaboration on Earth-observation pipelines, inversion methods, and scientific tooling.
 
@@ -62,8 +62,8 @@ Outside formal research, I follow severe convection and operational radar with *
     <td align="center" width="250">
       <h3>🌊 海洋遥感</h3>
       <sub><em>Ocean Remote Sensing</em></sub><br /><br />
-      ICESat-2 单光子点云处理<br />
-      海面波高反演与星地同址验证
+      ICESat-2 单光子海浪反演<br />
+      星—地同址验证与海气边界层分析
     </td>
     <td align="center" width="250">
       <h3>🌪️ 雷达气象</h3>
@@ -86,27 +86,28 @@ Outside formal research, I follow severe convection and operational radar with *
 
 ## 研究与主要成果 / Research &amp; Outcomes
 
-### 1. 星载单光子激光雷达海面波高反演与星—地同址验证
-<sub><em>Spaceborne Single-Photon Lidar Wave Retrieval &amp; Collocated Validation · 在研（已完成中期）· 课题负责人</em></sub>
+### 1. 星载单光子激光雷达海面波浪反演、风廓线同址验证与海气耦合分析
+<sub><em>Spaceborne Single-Photon Lidar Wave Retrieval, Collocated Wind-Profile Validation &amp; Air–Sea Coupling · 全链路反演与验证已完成 · 课题负责人</em></sub>
 
-基于 ICESat-2 / ATL03 单光子计数点云（24 轨、约 8.81 × 10⁸ 个光子），联合波浪骑士浮标（Waverider buoy）与漂浮测风激光雷达观测，建立沿轨 5 km 分段线性去趋势与 <i>H</i><sub>s</sub> = 4<i>σ</i> 有效波高反演链；引入有限水深色散关系 <i>ω</i>² = <i>gk</i> tanh(<i>kh</i>) 数值求解波数，论证 2 / 5 / 10 km 分段尺度的抽样波数与偏差权衡，并推进风廓线对数拟合（<i>u</i><sub>*</sub>、<i>z</i><sub>0</sub>）、10 m 风速外推及波龄标度分析。
+基于 ICESat-2 / ATL03 单光子计数点云（24 轨、约 8.81 × 10⁸ 个光子），联合波浪骑士浮标（102,471 条）、漂浮测风激光雷达（48,241 时次 × 11 高度层）与 8,064 h ERA5 单层再分析资料，建成 14 步端到端可复现 MATLAB / Python 反演与验证链，打通零官方置信度光子提取、有效波高与波长双链反演、风廓线稳定度纠偏、三方同址校验及大样本风–浪耦合建模。
 
-- **定位并修正切窗偏移**：排查出官方 `reference_photon` 空段占位值导致的公里级窗心偏移（最大 26 km），改用光子级球面最近点与有效段轨迹拟合双口径校验，将沿轨对齐差收敛至 **≤ 0.11 km**。
-- **昼间失效恢复与大浪误剔缓解**：针对昼间强太阳背景光下官方海洋置信度标签失效问题，提出高度带筛选与峰形联合判据（峰态 > 2.2、中心占比 > 30%、峰突出度 ≫ 1），恢复昼间过境反演（2026-01-03 反演 4.17 m，浮标实测 4.35 m）并剔除均匀噪声伪影；采用自适应噪声底阈值（<i>K</i><sub>opt</sub> = <i>N</i><sub>mean</sub> + <i>kN</i><sub><i>σ</i></sub>）双档对照缓解大浪信号展宽误剔。
-- **同址验证精度**：严格以单次过境为独立统计单元（避免波束与分段伪重复），4 次具备完整真值的独立过境强波束 <i>H</i><sub>s</sub> 反演相对浮标实测**平均偏差 −0.26 m、RMS 0.30 m**。
+- **零 `conf` 自适应提取与高精度波高验证**：彻底废除 ATL03 官方海洋置信度预筛与 `reference_photon` 占位切窗（对齐差 **≤ 0.11 km**），构建「纯大气远背景（<i>h</i><sub>sea</sub> + [10, 25] m）估噪 → 严格倾斜椭圆稳健分位数阈（p95 / p99）→ 沿轨去趋势 ±3<i>σ</i> 迭代 → 尺度不变峰形判据（峰态 > 2.2、中心占比 ≥ 0.8 <i>f</i><sub>exp</sub>）」统一清洗链。5 条有效过境（26 束、12 对完整强弱束对）零误判通过（厚云阴性对照轨 0/6 误通过，事后强束官方 `conf ≥ 2` 纯度 **96.6%–100.0%**）；5 km 主尺度稠密强束（<i>n</i><sub>clean</sub> ≥ 500，12 束）点云 <i>H</i><sub>s</sub> 相对浮标达 **Bias −0.035 m、RMS 0.048 m（<i>r</i> = 0.99998）**（全 14 通过强束双口径对照 Bias −0.102 m、RMS 0.127 m，较初版基线误差压降约 83%），并定量解耦算法截尾与 5 m 中位数剖面足印平滑效应（−0.218 m）。
+- **独立波长链与 90 m 垂轨相干验证**：波高链（5 km 不插值）与波长链（10 m 中位数分箱、分块插值、Welch 与未插值 Lomb–Scargle 谱）严格分治，以有限水深色散关系 <i>ω</i>² = <i>gk</i> tanh(<i>kh</i>) 为基准验证可投影轨波长并界定波轨夹角 <i>α</i> ≥ 75° 几何投影死区；全部 12 对强/弱束 90 m 垂轨相位滞后实测与二维斜向线性波理论吻合至单网格（10 m）精度。
+- **常通量层确立与 ERA5 真实通量 <i>L</i><sub>MO</sub> 闭环**：基于 48,241 时次风廓线论证确立 **13–100 m（4 层）**最优常通量层以规避高层埃克曼偏转；合入 ERA5 逐时热力通量 <i>L</i><sub>MO</sub> 刷新 43,668 次拟合，将摩擦速度 <i>u</i><sub>*</sub> 相对 ERA5 `zust` 偏差由 −0.033 纠偏至 **+0.002 m/s**（RMSE 降 28.4%，<i>r</i> = 0.781），中位 Charnock 参数由 0.0013 归位至经典开阔海面值 **0.0141**；引入再分析风浪能量占比 <i>f</i><sub>ww</sub> 辅助剥离涌浪后，5 轨波→风 <i>U</i><sub>10</sub> RMS 降低 **51.4%**（3.84 → 1.86 m/s）。
+- **30,462 对大样本风–浪耦合与边界层归因**：完成 <i>U</i><sub>10</sub> / 自由 <i>u</i><sub>*</sub> / ERA5 `zust` 四标度波能–波龄收敛终判（5 轨星载点全落入地面同波龄分布第 39.5–62.5 百分位），揭露单点逐 10 min 粗糙度 <i>z</i><sub>0</sub> 的指数误差自相关边界，定量证伪漂浮激光雷达表观湍流强度 `TI` 的波浪晃动内生污染，并以 ±72 h Purged Block CV 确证风浪区预测增量主导来自 24 h 风史记忆与边界层深度 BLH（ERA5 风浪主导 <i>R</i><sup>2</sup><sub>CV</sub> = **0.778**，ln <i>H</i><sub>s</sub> 空间 **0.856**）。
 
-<sub><em>Retrieved significant wave height (<i>H</i><sub>s</sub>) from 24 ICESat-2 / ATL03 tracks (~8.81 × 10⁸ photons) collocated with Waverider buoy and floating lidar observations. Eliminated kilometer-scale window-center offsets from official reference-photon placeholders (alignment error ≤ 0.11 km), developed elevation-band and peak-shape criteria (kurtosis, central fraction, prominence) to recover daytime passes where official ocean confidence flags fail, and mitigated high-sea-state over-filtering via adaptive noise-floor thresholding. Across 4 independent ground-truthed overpasses (strong beams), strong-beam <i>H</i><sub>s</sub> achieves a mean bias of −0.26 m and RMS of 0.30 m against buoy measurements.</em></sub>
+<sub><em>Built an end-to-end reproducible 14-step retrieval and validation pipeline combining 24 ICESat-2 / ATL03 tracks (~8.81 × 10⁸ photons), Waverider buoy records (102,471 rows), 11-level floating Doppler wind lidar profiles (48,241 epochs), and 8,064 h ERA5 reanalysis. Eliminated official ocean-confidence pre-filtering and reference-photon window offsets (alignment ≤ 0.11 km) via pure-atmosphere background estimation, tilted-ellipse robust density quantiles, detrended ±3<i>σ</i> iteration, and scale-invariant peak checks—achieving dense strong-beam <i>H</i><sub>s</sub> Bias −0.035 m / RMS 0.048 m (<i>r</i> = 0.99998 across 5 independent overpasses; all-14 strong beams RMS 0.127 m; 0/6 false positives on thick-cloud control). Verified 90 m cross-track wave coherence to 10 m grid accuracy and mapped the <i>α</i> ≥ 75° wavelength projection dead zone. Integrating ERA5 surface-flux <i>L</i><sub>MO</sub> across 43,668 profiles (13–100 m constant-flux layer) reduced <i>u</i><sub>*</sub> bias vs ERA5 to +0.002 m/s (<i>r</i> = 0.781), restored median Charnock constant to 0.0141, cut reanalysis-assisted wave-to-wind <i>U</i><sub>10</sub> RMS by 51.4%, exposed buoy-motion contamination in apparent lidar TI, and reached <i>R</i><sup>2</sup><sub>CV</sub> = 0.778 (0.856 in ln <i>H</i><sub>s</sub>) for wind-sea modulation under ±72 h Purged Block CV across 30,462 collocated ground pairs.</em></sub>
 
 ### 2. 民航机场扫描式相干多普勒测风激光雷达数据处理与低空风场短临预报
-<sub><em>Airport Coherent Doppler Wind Lidar Processing &amp; Low-Level Wind Nowcasting · 在研（已完成原型与验证）· 数据工程与多源验证</em></sub>
+<sub><em>Airport Coherent Doppler Wind Lidar Processing &amp; Low-Level Wind Nowcasting · 已完成多模型集成与服务部署 · 数据工程、建模与多源验证</em></sub>
 
-面向民航机场扫描式相干多普勒测风激光雷达 100–300 m AGL（5 层、121 × 121 水平格点、平均采样间隔约 6.1 min）连续 374 天、**84,688 帧** CAPPI 产品（未压缩约 325 GB），构建质控、多源时空匹配与 15 分钟级低空风场短临预测数据底座。
+面向民航机场扫描式相干多普勒测风激光雷达 100–300 m AGL（5 层、121 × 121 水平格点、平均采样间隔约 6.1 min）连续 374 天、**84,688 帧** CAPPI 产品（未压缩约 325 GB），构建覆盖质控分片、多源时空对位、短临集成预报与在线推理服务的端到端系统。
 
-- **大规模 CAPPI 数据流水线**：设计按月流式解包、坐标/单位校验、有效掩码（Mask）保留与 `float16` 分片存储流程；修复标准化统计量泄漏与训练/验证时间窗口交叉，按真实时间戳构造 15 min 步长样本（拒绝盲目插值）。
-- **多源外源观测时空对位**：自动化抓取并匹配逐时再分析资料（ERA5 / MERRA-2，四点反距离平方加权 IDW + 线性时间插值）、高空探空（匹配 **6,999 帧**，±30 min 窗口）及机场 METAR 实况（匹配 **13,688 帧**，±5 min 窗口），用于天气背景场修正与独立交叉验证。
-- **短临预报原型支撑**：对接轻量级 ConvLSTM 概率分位数网络（输出多步风场预测与不确定性区间）及 FastAPI 推理服务层（数据时效核验与风场粒子回放），覆盖常规边界层演变与台风过境强风过程。
+- **大规模 CAPPI 数据流水线**：设计按月流式解包、低覆盖率帧（< 10%）剔除、坐标/单位校验与 `float16` 分片存储流程；按 15 min 格点 ±4 min 取最近真实帧（拒绝盲目插值），并严格执行 70 / 15 / 15 连续时间切分杜绝标准化与跨窗泄漏。
+- **多源外源观测时空对位**：自动化匹配逐时 ERA5 背景场（100% 覆盖）、高空探空（匹配 **6,999 帧**，±30 min，提取 26 维探空上下文特征入模）、机场 METAR 实况（匹配 **13,688 帧**，±5 min）及 16 个月 CCMP 卫星风场（**486 时次**独立对照），支撑背景订正与多源检验。
+- **集成短临建模与全栈服务交付**：构建 98 万参数 ConvLSTM 平流残差 **5 模型集成**（2 h 短临）、16 时效（4 h）扩展及 1–6 h 接缝融合，2,440 窗口测试集相对持续法技能分达 **+7.02%**（RMSE **1.054 m/s** vs 持续法 1.134 m/s，6 级大风 CSI **0.434** / POD 0.501 / FAR 0.234）；打通回放缓冲在线自训练闭环与 FastAPI 推理服务（398 项自动化测试通过，支持时效核验、风场粒子回放及 Docker / ARM64 部署）。
 
-<sub><em>Engineered a reproducible preprocessing and multi-source validation pipeline for 374 days (84,688 frames, ~325 GB uncompressed) of 100–300 m AGL CAPPI wind fields (5 levels, 121 × 121 grid) from a civil airport scanning coherent Doppler wind lidar. Implemented leakage-free monthly sharding with validity masks and true-timestamp 15-min alignment, plus automated collocation against ERA5 / MERRA-2 (4-point IDW + linear time interpolation), radiosonde soundings (6,999 matched lidar frames, ±30 min), and METAR reports (13,688 matched frames, ±5 min), supporting a lightweight ConvLSTM quantile nowcasting and FastAPI visualization prototype.</em></sub>
+<sub><em>Built an end-to-end processing, nowcasting, and serving pipeline over 374 days (84,688 frames, ~325 GB uncompressed) of 100–300 m AGL CAPPI wind fields (5 levels, 121 × 121 grid) from a civil airport scanning coherent Doppler wind lidar. Engineered leakage-free monthly sharding, true-timestamp 15-min alignment (no blind interpolation), and automated collocation with ERA5, radiosonde soundings (6,999 matched frames, ±30 min, 26-D context features), METAR (13,688 frames, ±5 min), and 16-month CCMP satellite winds (486 epochs). Deployed a 5-model advection-residual ConvLSTM ensemble (980k params, 2 h / 4 h nowcasting + 1–6 h blending) achieving +7.02% skill score over persistence on 2,440 test windows (RMSE 1.054 vs 1.134 m/s; Beaufort-6 gale CSI 0.434), paired with an online replay self-training loop and a FastAPI particle-playback service (398 passing tests, Docker / ARM64 ready).</em></sub>
 
 ### 3. 基于海洋环境噪声空间相关特性的无源地声参数反演
 <sub><em>Passive Geoacoustic Inversion from Shallow-Water Ambient Noise Spatial Coherence · 已立项（在研）· 反演方法与验证</em></sub>
@@ -130,15 +131,15 @@ Outside formal research, I follow severe convection and operational radar with *
 
 ## 此刻 / Now
 
-<p align="center"><sub>更新于 2026-12-14 · Last updated 2026-12-14</sub></p>
+<p align="center"><sub>更新于 2026-12-23 · Last updated 2026-12-23</sub></p>
 
 <table align="center">
   <tr>
     <td align="center" width="250">
       <h3>🔭 在研</h3>
       <sub><em>Researching</em></sub><br /><br />
-      ICESat-2 风廓线同址验证<br />
-      机场测风激光雷达数据工程<br />
+      ICESat-2 海气耦合与论文整理<br />
+      低空测风雷达集成短临预报<br />
       浅海无源地声参数反演
     </td>
     <td align="center" width="250">
@@ -278,4 +279,4 @@ Outside formal research, I follow severe convection and operational radar with *
 
 ---
 
-<p align="center"><sub>© 2026 python3603 · 碳基12 · Banner: NASA GIBS / MODIS-Aqua · Last updated 2026-12-14</sub></p>
+<p align="center"><sub>© 2026 python3603 · 碳基12 · Banner: NASA GIBS / MODIS-Aqua · Last updated 2026-12-23</sub></p>
